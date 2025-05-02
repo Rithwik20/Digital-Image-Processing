@@ -194,6 +194,20 @@ document.addEventListener('DOMContentLoaded', function() {
             resultText.className = 'mt-3 text-danger';
             confidenceMeter.className = 'progress-bar progress-bar-striped bg-danger';
         }
+        
+        // Display processing steps if available
+        if (data.visualizations) {
+            const processingSteps = document.getElementById('processingSteps');
+            processingSteps.classList.remove('d-none');
+            
+            // Set the images for each processing step
+            document.getElementById('originalImage').src = data.visualizations.original;
+            document.getElementById('grayscaleImage').src = data.visualizations.grayscale;
+            document.getElementById('binaryImage').src = data.visualizations.binary;
+            document.getElementById('resizedImage').src = data.visualizations.resized;
+            document.getElementById('hogImage').src = data.visualizations.hog_image;
+            document.getElementById('densityImage').src = data.visualizations.density_image;
+        }
     }
 
     // Hide results

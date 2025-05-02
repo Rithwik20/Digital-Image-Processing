@@ -5,6 +5,7 @@ from signature_verification import SignatureVerification
 from PIL import Image
 import io
 import os
+import json
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "default-signature-verification-secret")
@@ -42,11 +43,12 @@ def verify_signature():
         
         # Make prediction with error handling
         try:
-            prediction, probability = verifier.predict(img)
+            prediction, probability, visualizations = verifier.predict(img)
             
             result = {
                 'prediction': 'Genuine' if prediction == 1 else 'Forged',
-                'confidence': float(max(probability))
+                'confidence': float(max(probability)),
+                'visualizations': visualizations
             }
             
             return jsonify(result)
