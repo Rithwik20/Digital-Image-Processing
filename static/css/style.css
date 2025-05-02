@@ -107,6 +107,18 @@ footer {
     margin: 0 auto;
 }
 
+/* Process Images */
+.process-image {
+    max-height: 180px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.processing-steps .card-body {
+    height: 200px;
+    overflow: hidden;
+}
+
 /* Responsive Adjustments */
 @media (max-width: 768px) {
     .drop-zone {
@@ -123,5 +135,13 @@ footer {
     
     #imagePreview {
         max-height: 130px;
+    }
+    
+    .process-image {
+        max-height: 150px;
+    }
+    
+    .processing-steps .card-body {
+        height: 170px;
     }
 }
